@@ -151,7 +151,7 @@ def build():
             faq = [("%s %d년 %d월 평균기온은 얼마였나요?" % (nm, y, m), "%s의 %d년 %d월 평균기온은 %s였고 월 강수량은 %smm였습니다." % (nm, y, m, f1(st["avg"], "℃"), f1(st["rain"], "", 1)))]
             write(path, layout(path, "%s %d년 %d월 날씨 - 평균기온 %s·강수량 %smm" % (nm, y, m, f1(st["avg"], "℃"), f1(st["rain"], "", 0)),
                                "%s %d년 %d월 일별 날씨 기록. 평균기온 %s, 최고 %s℃·최저 %s℃, 월 강수량 %smm, 비 온 날 %d일." % (nm, y, m, f1(st["avg"], "℃"), f1(st["hi"][0]), f1(st["lo"][0]), f1(st["rain"], "", 1), st["wet"]),
-                               "\n".join(body), faq, [("홈", "/"), (nm, "/station/%s/" % nm), ("%d년" % y, "/station/%s/%d/" % (nm, y)), ("%d월" % m, path)], coupang=False), "0.4")
+                               "\n".join(body), faq, [("홈", "/"), (nm, "/station/%s/" % nm)] + ([("%d년" % y, "/station/%s/%d/" % (nm, y))] if (by_sy[(nm, str(y))]["n"] >= 200 or str(y) == str(TODAY.year)) else []) + [("%d월" % m, path)], coupang=False), "0.4")
         # 연도 페이지
         for y in sorted(s["byy"]):
             st = by_sy[(nm, y)]
